@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@layer base {
+    body {
+        @apply h-lvh bg-[url("/bg/bg.jpg")] bg-cover bg-no-repeat font-["Pixelify_Sans"]
+    }
+}
