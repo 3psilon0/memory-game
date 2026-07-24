@@ -11,22 +11,22 @@ function App() {
 
   const bgmRef = useRef(null);
 
-  const [score, setScore] = useState({
-    current: 0,
-    best: 0
+  const [game, setGame] = useState({
+    currentScore: 0,
+    bestScore: 0,
+    mode: '',
+    outcome: '',
+    running: false
   });
 
   const [isLoading, setIsLoading] = useState(true);
-  const [gameState, setGameState] = useState({
-    
-  });
   const [pokemonPool, setPokemonPool] = useState([]);
 
   useEffect(() => {
 
     const initialize = async () => {
 
-      const [bgm, _, ] = await Promise.all([
+      const [bgm, , ] = await Promise.all([
         preloadAudio('/audio/bgm.mp3'),
         preloadImage('/bg/bg.jpg'),
         preloadImage('/logo.png')
@@ -46,9 +46,8 @@ function App() {
   }, [])
 
   const renderGame = () => {
-    switch(gameState) {
-      case 'INIT':
-        return <MainMenu startGame={() => {}} />
+    if(!game.running) {
+      return <MainMenu startGame={() => {}} />
     }
   }
 
