@@ -1,10 +1,30 @@
-const BASE_URL = "https://pokeapi.co/api/v2";
 const FRONT_SPRITE_URL = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/";
 
-export default async (rawData) => {
-    const pokemonData = [];
-
-    for (let item in rawData) {
-        
+// Return n (default 30) random Ghost type pokemon objects with properties name and imageUrl
+export default (rawData, n = 30) => {
+    if(n > 95) {
+        throw new Error('Requested pokemon cannot exceed 95!');
     }
+
+    const pokemonData = [];
+    const usedIndices = [];
+    
+    
+    for (let i =0; i < n; i++) {
+        let index = Math.floor(Math.random() *rawData.length);
+        while(usedIndices.includes(index)) {
+            index = Math.floor(Math.random() *rawData.length);
+        }
+        usedIndices.push(index);
+        
+        const pokemon = rawData[index].pokemon;
+
+        pokemonData.push({
+            name: pokemon.name.split('-').map(word => word.at(0).toUpperCase() + word.slice(1)).join(" "),
+            imageUrl: FRONT_SPRITE_URL + pokemon.url.split('/').at(-2) + ".png"
+        })
+    }
+
+    return pokemonData;
+    
 }

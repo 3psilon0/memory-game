@@ -10,11 +10,11 @@ export const preloadAudio = (src) => {
     })
 }
 
-export const preloadimage = (src) => {
+export const preloadImage = (src) => {
     return new Promise((resolve, reject) => {
         const image = new Image();
         image.src = src;
-        image.onload = () => resolve(image);
-        image.onerror = (err) => reject(err);
+        image.onload = resolve;
+        image.onerror = reject;
     })
 }

@@ -13,6 +13,7 @@
     "@tailwindcss/vite": "^4.3.3",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
+    "react-parallax-tilt": "^1.7.333",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
