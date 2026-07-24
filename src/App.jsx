@@ -12,12 +12,15 @@ function App() {
   const bgmRef = useRef(null);
 
   const [game, setGame] = useState({
-    currentScore: 0,
-    bestScore: 0,
     mode: '',
     outcome: '',
-    running: false
+    isRunning: false
   });
+
+  const [score, setScore] = useState({
+    current: 0,
+    best: 0
+  })
 
   const [isLoading, setIsLoading] = useState(true);
   const [pokemonPool, setPokemonPool] = useState([]);
@@ -35,8 +38,6 @@ function App() {
       // const apiResponse = await fetch("https://pokeapi.co/api/v2/type/ghost").then(res => res.json())
 
       bgmRef.current = bgm;
-      document.body.style.backgroundImage = "url('/bg/bg.jpg')"
-      document.body.style.backgroundRepeat = 'no-repeat'
       // setPokemonPool(getPokemon(apiResponse.pokemon));
       setIsLoading(false);
     }
@@ -46,7 +47,7 @@ function App() {
   }, [])
 
   const renderGame = () => {
-    if(!game.running) {
+    if(!game.isRunning) {
       return <MainMenu startGame={() => {}} />
     }
   }
