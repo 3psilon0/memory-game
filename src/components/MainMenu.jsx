@@ -7,8 +7,8 @@ function MainMenu({ startGame }) {
                     MEMORY GAME
                 </h1>
             </div>
-            <div className="flex flex-col items-center gap-8 py-15 mt-15 w-3xl bg-purple-800/60 rounded-4xl bg-clip-padding backdrop-filter backdrop-blur-lg">
-                <p className="text-slate-300 text-4xl text-center tracking-wide leading-relaxed">
+            <div className="flex flex-col items-center gap-8 py-12 mt-15 w-2xl bg-purple-800/60 rounded-4xl bg-clip-padding backdrop-filter backdrop-blur-lg">
+                <p className="text-slate-300 text-3xl text-center tracking-wide leading-relaxed">
                     Catch all the Ghost pokemon. <br></br> Do not click on the same one twice!
                 </p>
 
@@ -18,7 +18,7 @@ function MainMenu({ startGame }) {
                     </p>
 
                     <p className="w-30 h-15 bg-yellow-500 text-purple-600 text-2xl m-4 px-4 py-2 rounded-xl border-blue-600 border-4 flex justify-center items-center hover:cursor-pointer hover:-translate-y-4 transition-all" onClick={() => startGame('medium')}>
-                        Medium
+                        Normal
                     </p>
 
                     <p className="w-30 h-15 bg-yellow-500 text-purple-600 text-2xl m-4 px-4 py-2 rounded-xl border-blue-600 border-4 flex justify-center items-center hover:cursor-pointer hover:-translate-y-4 transition-all" onClick={() => startGame('hard')}>
