@@ -18,10 +18,12 @@ export default (rawData, n = 30) => {
         usedIndices.push(index);
         
         const pokemon = rawData[index].pokemon;
+        const id = pokemon.url.split('/').at(-2);
 
         pokemonData.push({
+            id: +id,
             name: pokemon.name.split('-').map(word => word.at(0).toUpperCase() + word.slice(1)).join(" "),
-            imageUrl: FRONT_SPRITE_URL + pokemon.url.split('/').at(-2) + ".png"
+            imageUrl: `${FRONT_SPRITE_URL}${id}.png`
         })
     }
 
