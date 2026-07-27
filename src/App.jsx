@@ -12,15 +12,17 @@ function App() {
 
   const bgmRef = useRef(null);
 
+  const [gameId, setGameId] = useState(0);
+
   const [game, setGame] = useState({
-    mode: '',
-    outcome: '',
+    mode: null,
+    outcome: null,
     isRunning: false
   });
 
   const [score, setScore] = useState({
     current: 0,
-    best: 0
+    best: localStorage.bestScore ? localStorage.bestScore : 0
   })
 
   const [isLoading, setIsLoading] = useState(true);
@@ -49,30 +51,73 @@ function App() {
 
   }, [])
 
+  const startNewGame = (mode) => {
+    setGameId(prev => prev + 1)
+
+    setGame(
+      {
+        mode: mode,
+        outcome: null,
+        isRunning: true
+      }
+    )
+    setScore(prev => {
+      return {
+        ...prev,
+        current: 0
+      }
+    })
+  }
+
+   const resetGame = () => {
+    setGameId(prev => prev + 1)
+
+    setGame(
+      {
+        mode: null,
+        outcome: null,
+        isRunning: false
+      }
+    )
+    setScore(prev => {
+      return {
+        ...prev,
+        current: 0
+      }
+    })
+  }
+
   const renderGame = () => {
     if(!game.isRunning) {
-      return <MainMenu startGame={(selectedMode) => {
-        setGame((prev) => {
-          return {...prev, mode: selectedMode, isRunning: true}
-        })
-      }} />
+      return <MainMenu startGame={selectedMode => startNewGame(selectedMode)}/>
     }
     else {
       return (
         <>
           <GameContainer
+            key={gameId}
             pokemon={pokemonPool}
             currentScore={score.current}
             bestScore={score.best}
             mode={game.mode}
 
           />
-          {/* <OutcomeModal /> */}
+          {
+            game.outcome !== null ? 
+            <OutcomeModal
+              outcome={game.outcome}
+              score={score.current}
+              bestScore={score.best}
+              onPlayAgain={() => startNewGame(game.mode)}
+              onMainMenu={resetGame}
+            />
+            :
+            ""
+          }
         </>
       )
     }
   }
-
 
   if(isLoading) {
     return <LoadingScreen />
