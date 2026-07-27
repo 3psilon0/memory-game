@@ -16,7 +16,7 @@ function AudioButton({ bgmRef }) {
 
     return (
         <button
-            className="w-18 h-18 mr-18 mb-15 bg-purple-400 rounded-full flex justify-center items-center hover:cursor-pointer hover:scale-120 animate-ping"
+            className="w-18 h-18 mr-20 mt-10 mb-10 bg-purple-400 rounded-full flex justify-center items-center hover:cursor-pointer hover:scale-120 animate-ping"
             style={{ animationDelay: "5s", animationIterationCount: 3, animationDuration: "1.5s" }}
             onClick={toggleAudio}
         >
