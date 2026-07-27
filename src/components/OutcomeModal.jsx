@@ -56,10 +56,10 @@ export default function OutcomeModal({ outcome , score, bestScore, onPlayAgain, 
                             className={`
                             text-7xl
                             font-black
-                            ${outcome === 'won' ? "text-green-700" : "text-red-800"}
+                            ${outcome === 'win' ? "text-green-700" : "text-red-800"}
                         `}
                         >
-                            {outcome === 'won' ? "YOU WIN!" : "GAME OVER"}
+                            {outcome === 'win' ? "YOU WIN!" : "GAME OVER"}
                         </h1>
 
                         <p className="tracking-[0.2em] text-xl text-slate-300 mt-8">

@@ -8,6 +8,10 @@ export default function Card({ id, spriteUrl, name, onClick, isFlipped, disabled
     const pokemonCryRef = useRef(new Audio(`https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/${id}.ogg`))
 
     useEffect(() => {
+        pokemonCryRef.current = new Audio(`https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/${id}.ogg`);
+    }, [id])
+
+    useEffect(() => {
         let timer;
         if (isFlipped) {
             timer = setTimeout(() => {
@@ -41,7 +45,7 @@ export default function Card({ id, spriteUrl, name, onClick, isFlipped, disabled
 
                     pokemonCryRef.current.volume = 0.1;
                     pokemonCryRef.current.play().catch(err => console.log(err));
-                    onClick();
+                    onClick(id);
                 }}>
                     <motion.div
                         className="w-full h-full relative transform-3d"

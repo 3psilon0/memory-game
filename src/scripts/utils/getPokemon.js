@@ -10,7 +10,7 @@ export default (rawData, n = 30) => {
     const usedIndices = [];
     
     
-    for (let i =0; i < n; i++) {
+    for (let i = 0; i < n; i++) {
         let index = Math.floor(Math.random() *rawData.length);
         while(usedIndices.includes(index)) {
             index = Math.floor(Math.random() *rawData.length);
