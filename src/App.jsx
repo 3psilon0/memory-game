@@ -2,9 +2,10 @@ import { useEffect, useState, useRef } from 'react'
 import LoadingScreen from './components/LoadingScreen';
 import AudioButton from './components/AudioButton';
 import MainMenu from './components/MainMenu'
+import GameContainer from './components/GameContainer';
+import OutcomeModal from './components/OutcomeModal';
 import getPokemon from './scripts/utils/getPokemon';
 import { preloadAudio, preloadImage } from './scripts/utils/preloadAssets';
-import './index.css'
 
 
 function App() {
@@ -25,6 +26,7 @@ function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [pokemonPool, setPokemonPool] = useState([]);
 
+  // Preloads assets and sets pokemon data
   useEffect(() => {
 
     const initialize = async () => {
@@ -32,13 +34,14 @@ function App() {
       const [bgm, , ] = await Promise.all([
         preloadAudio('/audio/bgm.mp3'),
         preloadImage('/bg/bg.jpg'),
-        preloadImage('/logo.png')
+        preloadImage('/logo.png'),
+        preloadImage('/card-back.png')
       ]
       )
-      // const apiResponse = await fetch("https://pokeapi.co/api/v2/type/ghost").then(res => res.json())
+      const apiResponse = await fetch("https://pokeapi.co/api/v2/type/ghost").then(res => res.json());
 
       bgmRef.current = bgm;
-      // setPokemonPool(getPokemon(apiResponse.pokemon));
+      setPokemonPool(getPokemon(apiResponse.pokemon));
       setIsLoading(false);
     }
 
@@ -48,7 +51,25 @@ function App() {
 
   const renderGame = () => {
     if(!game.isRunning) {
-      return <MainMenu startGame={() => {}} />
+      return <MainMenu startGame={(selectedMode) => {
+        setGame((prev) => {
+          return {...prev, mode: selectedMode, isRunning: true}
+        })
+      }} />
+    }
+    else {
+      return (
+        <>
+          <GameContainer
+            pokemon={pokemonPool}
+            currentScore={score.current}
+            bestScore={score.best}
+            mode={game.mode}
+
+          />
+          {/* <OutcomeModal /> */}
+        </>
+      )
     }
   }
 
@@ -62,13 +83,8 @@ function App() {
 
       {renderGame()}
 
-      <footer className='w-lvw flex items-center'>
-        <div className='grow'>
-
-        </div>
-
+      <footer className='w-lvw flex justify-end items-center'>
         <AudioButton bgmRef={ bgmRef } />
-
       </footer>
 
     </ div>

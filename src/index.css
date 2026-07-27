@@ -2,6 +2,6 @@
 
 @layer base {
     body {
-        @apply h-lvh bg-[url('/bg/bg.jpg')] bg-no-repeat font-["Pixelify_Sans"]
+        @apply h-lvh bg-[url('/bg/bg.jpg')] bg-no-repeat font-["Pixelify_Sans"] relative
     }
 }
