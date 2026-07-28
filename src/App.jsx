@@ -100,20 +100,14 @@ function App() {
 
     const updateScore = () => {
         setScore((prev) => {
+            const current = prev.current + 1;
+            const best = Math.max(prev.best, current);
             return {
-                ...prev,
-                current: prev.current + 1,
+                current,
+                best
             };
         });
-        if(score.current > score.best) {
-          localStorage.setItem("bestScore", score.best.toString())
-          setScore(prev => {
-            return {
-              ...prev,
-              best: score.current
-            }
-          })
-        }
+        
     };
 
     const decideOutcome = (outcome) => {
