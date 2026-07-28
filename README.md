@@ -1,16 +1,47 @@
-# React + Vite
+# Pokémon Memory Game
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A browser-based memory game built with React where the objective is to click every Ghost-type Pokémon without selecting the same one twice.
 
-Currently, two official plugins are available:
+## Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Link: https://memory-game-vercel-rho.vercel.app/
 
-## React Compiler
+## Screenshot
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/0c56f47a-9e9a-4215-aa4d-719493384364" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/998e1655-e9c9-42e9-bc5b-68104c7ad21b" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/2c7de546-0e03-410a-95f0-1a8b0f104f68" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/591631d6-301b-4bee-9406-aa1a5d056204" />
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Features
+
+* Three difficulty levels (Easy, Normal, Hard)
+* Random Ghost-type Pokémon fetched from the PokéAPI
+* Card flip and shuffle animations
+* Pokémon cry sound effects
+* Background music with mute/unmute support
+* Animated victory and defeat screens
+* Persistent best score stored locally
+* Asset preloading for a smoother experience
+
+## Built With
+
+* React
+* Vite
+* Tailwind CSS
+* Motion
+* React Parallax Tilt
+* Lodash Shuffle
+* React Confetti Boom
+* PokéAPI
+
+
+## Credits
+
+* Pokémon data, sprites, and cries are provided by the PokéAPI.
+* Pokémon is © Nintendo, Game Freak, and The Pokémon Company.
+
+## License
+
+This project is licensed under the MIT License.
