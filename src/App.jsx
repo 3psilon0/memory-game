@@ -95,6 +95,7 @@ function App() {
                 current: 0,
             };
         });
+        toggleBgm();
     };
 
     const updateScore = () => {
