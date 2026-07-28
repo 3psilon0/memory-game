@@ -8,6 +8,7 @@ import getPokemon from "./scripts/utils/getPokemon";
 import { preloadAudio, preloadImage } from "./scripts/utils/preloadAssets";
 
 function App() {
+    const [bgmPlaying, setBgmPlaying] = useState(false)
     const bgmRef = useRef(null);
 
     const [gameId, setGameId] = useState(0);
@@ -29,8 +30,10 @@ function App() {
     // Preloads assets and sets pokemon data
     useEffect(() => {
         const initialize = async () => {
-            const [bgm, ,] = await Promise.all([
+            const [bgm, , , , , ,] = await Promise.all([
                 preloadAudio("/audio/bgm.mp3"),
+                preloadAudio("/audio/applause.mp3"),
+                preloadAudio("/audio/womp.mp3"),
                 preloadImage("/bg/bg.jpg"),
                 preloadImage("/logo.png"),
                 preloadImage("/card-back.png"),
@@ -40,12 +43,22 @@ function App() {
             );
 
             bgmRef.current = bgm;
-            setPokemonPool(getPokemon(apiResponse.pokemon));
+            setPokemonPool(getPokemon(apiResponse.pokemon, 70));
             setIsLoading(false);
         };
 
         initialize();
     }, []);
+
+    const toggleBgm = () => {
+      if(bgmPlaying) {
+        bgmRef.current.pause();
+      }
+      else {
+        bgmRef.current.play().catch(error => console.log(error));
+      }
+      setBgmPlaying(!bgmPlaying);
+    }
 
     const startNewGame = (mode) => {
         setGameId((prev) => prev + 1);
@@ -61,6 +74,11 @@ function App() {
                 current: 0,
             };
         });
+
+        bgmRef.current.currentTime = 0;
+        if(!bgmPlaying) {
+          toggleBgm();
+        }
     };
 
     const resetGame = () => {
@@ -146,7 +164,10 @@ function App() {
             {renderGame()}
 
             <footer className="w-lvw flex justify-end items-center">
-                <AudioButton bgmRef={bgmRef} />
+                <AudioButton
+                  isPlaying={bgmPlaying}
+                  toggleAudio={toggleBgm}
+                />
             </footer>
         </div>
     );

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import shuffle from "lodash.shuffle";
 import Card from "./Card";
 
@@ -15,6 +15,9 @@ export default function GameContainer({ pokemon, currentScore, bestScore, mode, 
         12: 'grid-cols-6',
         18: 'grid-cols-9'
     };
+
+    const applauseRef = useRef(new Audio('/audio/applause.mp3'));
+    const wompRef = useRef(new Audio('/audio/womp.mp3'));
     
         
     const handleIteration = (pokemonId) => {
@@ -25,12 +28,16 @@ export default function GameContainer({ pokemon, currentScore, bestScore, mode, 
 
             if(usedPokemonIds.has(pokemonId)) {
                 decideOutcome('loss');
+                wompRef.current.volume = 0.3
+                wompRef.current.play().catch(error => console.log(error))
                 return
             }
     
             updateScore()
             if(currentScore + 1 === nCards) {
                 decideOutcome('win');
+                applauseRef.current.volume = 0.3
+                applauseRef.current.play().catch(error => console.log(error))
                 return;
             }
 
@@ -66,12 +73,12 @@ export default function GameContainer({ pokemon, currentScore, bestScore, mode, 
 
     return (
         <div className="flex flex-col h-full">
-            <div className="grid grid-cols-3 place-items-center items-center py-5">
+            <div className="grid grid-cols-3 place-items-center items-end py-5 mb-5">
                 <div className="w-80 text-slate-100 flex flex-col justify-center items-center">
                     <img src="/logo.png" alt="Pokemon Logo" />
                     <h1 className="text-lg tracking-widest">MEMORY GAME</h1>
                 </div>
-                <div className="bg-[#430c70] text-slate-100 font-bold shadow-md shadow-black text-xl tracking-widest rounded-xl p-5 flex justify-between items-center gap-10">
+                <div className="bg-[#430c70] text-slate-100 font-bold shadow-md shadow-black text-xl tracking-widest rounded-xl p-5 ml-10 flex justify-between items-center gap-10">
                     <div className="flex flex-col justify-center items-center">
                         <h1>Score</h1>
                         <h1 className="text-2xl">

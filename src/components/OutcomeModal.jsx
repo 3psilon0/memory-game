@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import Confetti from "react-confetti-boom";
 
 export default function OutcomeModal({ outcome , score, bestScore, onPlayAgain, onMainMenu }) {
     return (
@@ -28,6 +29,7 @@ export default function OutcomeModal({ outcome , score, bestScore, onPlayAgain, 
                 }}
                 className="fixed inset-0 z-50 flex items-center justify-center"
             >
+                {outcome === 'win' ? <Confetti mode="fall" /> : ""}
                 <div
                     className="
                     relative
